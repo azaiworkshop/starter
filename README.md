@@ -1,14 +1,24 @@
 # AZ AI Workshop Starter Kit
 
-Ready-to-use starter repository installed on every student's laptop during **AZ AI Workshop** classes and private 1-on-1 sessions in the West Valley and Phoenix, AZ.
+Ready-to-use starter kit installed on every student's laptop during **AZ AI Workshop** classes and private 1-on-1 sessions in Goodyear, the West Valley, and Phoenix, AZ.
+
+## First phrase to say inside Claude
+
+After running the one-line install below, open Claude (or ChatGPT/Gemini) and say:
+
+```text
+Start my AI setup
+```
+
+You can also paste the text inside `Desktop/AZ-AI-Workshop-Starter/START-HERE-PROMPT.txt` (or [START-HERE-PROMPT.md](START-HERE-PROMPT.md)) straight into any chat window.
 
 ## What gets installed
 
-1. **`im-stuck` helper skill:** Anytime a student says *"Hey, I'm stuck, help me"*, their AI reads the current chat context, checks safety first (flags scam popups, protects passwords and files), and gives **one plain-English step at a time** until the problem is fixed. Also includes the compact copy-paste chat settings block at the bottom of the skill.
-2. **`repeatable-task` helper skill:** Anytime a student says *"Save this as a repeatable task"*, their AI saves a plain-English checklist into `Desktop/AZ-AI-Workshop-Starter/my-repeatable-tasks/` so they can repeat the job anytime with one sentence.
-3. **`workshop-setup` onboarding skill:** Anytime a student says *"Run workshop setup"*, their desktop AI copies the compact beginner rules to the clipboard, opens the right settings screen (**Claude** Profile Preferences, **ChatGPT** Custom Instructions, or **Gemini** Saved info), and either pastes them in directly (when browser/UI control is available) or leaves them ready for a single `Ctrl+V` / `Cmd+V` and **Save**.
-4. **`Desktop/AZ-AI-Workshop-Starter/PASTE-INTO-SETTINGS.txt`:** Offline copy-paste backup of the exact compact rules block (also copied straight to the clipboard during install).
-5. **`Desktop/AZ-AI-Workshop-Starter/READ-ME-FIRST.txt`:** Offline quick-reference card right on their Desktop.
+1. **`start-here` setup interview:** Say *"Start my AI setup"*. Your AI asks 2 to 3 short questions at a time, saves your profile to `Desktop/AZ-AI-Workshop-Starter/my-profile.md`, helps wire the safety rules into your chat settings, walks through your first easy win one step at a time, and saves it as a repeatable task.
+2. **`im-stuck` helper skill:** Say *"Hey, I'm stuck, help me"*. Your AI reads the current chat context, checks safety first (flags scam popups, protects passwords and files), and gives one plain-English step at a time until the problem is fixed.
+3. **`repeatable-task` helper skill:** Say *"Save this as a repeatable task"*. Your AI saves a plain-English checklist into `Desktop/AZ-AI-Workshop-Starter/my-repeatable-tasks/` so you can repeat the job anytime with one sentence.
+4. **`workshop-setup` onboarding skill:** Say *"Run workshop setup"*. Your desktop AI copies the compact beginner rules to the clipboard, opens the right settings screen (**Claude** Profile Preferences, **ChatGPT** Custom Instructions, or **Gemini** Saved info), and either pastes them in directly (when browser or desktop control is available) or leaves them ready for a single `Ctrl+V` / `Cmd+V` and **Save**.
+5. **`Desktop/AZ-AI-Workshop-Starter/` quick folder:** Contains `START-HERE-PROMPT.txt` (copy-paste setup prompt), `PASTE-INTO-SETTINGS.txt` (offline rules backup, also copied to your clipboard during install), and `READ-ME-FIRST.txt` (quick help card).
 
 ## One-line setup (no Git required)
 
@@ -30,4 +40,10 @@ git clone https://github.com/azaiworkshop/starter.git
 
 ## Note on AI subscriptions
 
-To let AI actually perform tasks on a student's computer (instead of only chatting on a phone), they need an active paid plan with Claude, ChatGPT/Codex, or Gemini (typically around $20/month billed directly by that company under their own login).
+To let AI perform tasks on a laptop (instead of only chatting on a phone), you need an active paid plan with Claude, ChatGPT/Codex, or Gemini (typically around $20/month billed directly by that company under your own login).
+
+## Need a human?
+
+- **Call (call-only):** (928) 440-0038
+- **Email:** john@azaiworkshop.com
+- **Web:** https://azaiworkshop.com
