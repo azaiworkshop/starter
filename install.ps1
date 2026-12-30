@@ -1,9 +1,15 @@
 # AZ AI Workshop Starter Kit Installer (Windows PowerShell)
 # Installs the built-in "Start Here", "I'm Stuck", "Save a Repeatable Task",
 # and "Workshop Setup" helpers for Claude, Codex/Agents, and Gemini desktop tools,
-# plus a Desktop quick folder and clipboard copy for chat app settings.
+# adds beginner safety rules to ~/.claude/CLAUDE.md without overwriting existing notes,
+# checks for the Claude in Chrome extension, and builds a Desktop quick folder.
+
+param(
+  [switch]$SkipBrowser
+)
 
 $ErrorActionPreference = "Stop"
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $skillsSrc = Join-Path $scriptDir "skills"
@@ -35,7 +41,9 @@ Start my AI setup. You are my calm, plain-English setup helper from AZ AI Worksh
 
 Keep every answer short, friendly, and in plain 6th-grade English. Skip tech jargon. Never use em-dashes or en-dashes.
 
-Walk me through these 3 steps by asking only 2 to 3 short questions at a time. Wait for my reply before moving to the next step. Never dump a big list of questions.
+First, tell me this shortcut: "If you already chatted with Claude Chat, ask Chat: 'Summarize who I am and what I do in 8 short bullet points.' Then paste that here so you don't repeat yourself."
+
+Walk me through these 3 steps by asking only 2 to 3 short questions at a time. Wait for my reply before moving to the next step. Never dump a big list of questions. Skip anything already answered if I pasted a summary.
 
 Step 1: Work and Pain Points
 Ask me:
@@ -49,10 +57,10 @@ Ask me:
 - Whether I prefer talking with voice dictation (Win+H on Windows or Fn twice on Mac) or typing.
 - Optional: ask if I want to paste 1 or 2 real messages I wrote so you can match my voice.
 
-Step 3: Save, Wire Rules, and Run My First Win
+Step 3: Save, Sync Both Sides, and Run My First Win
 After I answer Steps 1 and 2:
-1. Save a plain-English summary of my answers to Desktop/AZ-AI-Workshop-Starter/my-profile.md (if you have file access; otherwise give it to me in one clean box to save).
-2. Walk me through pasting the AZ AI Workshop Beginner Rules into my chat app settings (Claude Profile Preferences, ChatGPT Custom Instructions, or Gemini Saved info) so "Hey, I'm stuck, help me" works in normal chats and on my phone too.
+1. If you have file access, write my plain-English profile into ~/.claude/CLAUDE.md under the heading "# AZ AI Workshop Student Profile" (ended with <!-- end:az-ai-workshop-student-profile -->). Create ~/.claude/ if missing. Never erase existing content in ~/.claude/CLAUDE.md; only replace that managed section if it already exists. Also mirror a copy to Desktop/AZ-AI-Workshop-Starter/my-profile.md. (If you only have chat access, give me my short profile in one clean box to save.)
+2. Combine the compact AZ AI Workshop Beginner Rules block with a short "About Me:" summary from my profile, copy it to my clipboard, and run workshop-setup (or walk me through pasting into Claude Profile Preferences, ChatGPT Custom Instructions, or Gemini Saved info) so both Claude Code AND Claude Chat stay in sync.
 3. Pick my #1 easiest win from Step 1 and walk me through completing it live, ONE simple step at a time. Wait for me to say done before giving the next step.
 4. Once it works, save the steps as a plain-English checklist in Desktop/AZ-AI-Workshop-Starter/my-repeatable-tasks/ (or give me a short checklist to copy) with the exact one-sentence phrase to run it again next time.
 
@@ -62,7 +70,7 @@ Safety rules at all times:
 - If I ever see a popup saying my computer has a virus, is locked, or asks me to call a phone number, tell me NOT to call it and NOT to click inside it, and help me close the tab safely.
 "@
 
-Set-Content -Path (Join-Path $desktopDir "START-HERE-PROMPT.txt") -Value $startHerePrompt -Encoding UTF8
+[System.IO.File]::WriteAllText((Join-Path $desktopDir "START-HERE-PROMPT.txt"), $startHerePrompt + "`r`n", $utf8NoBom)
 
 $settingsBlock = @"
 AZ AI Workshop Beginner Rules:
@@ -76,7 +84,30 @@ AZ AI Workshop Beginner Rules:
 - If I say "Save this as a repeatable task": write a short plain-English checklist with the exact one-sentence phrase to run it again next time (and save it in my AZ-AI-Workshop-Starter/my-repeatable-tasks folder if you have file access).
 "@
 
-Set-Content -Path (Join-Path $desktopDir "PASTE-INTO-SETTINGS.txt") -Value $settingsBlock -Encoding UTF8
+[System.IO.File]::WriteAllText((Join-Path $desktopDir "PASTE-INTO-SETTINGS.txt"), $settingsBlock + "`r`n", $utf8NoBom)
+
+# Add beginner rules into ~/.claude/CLAUDE.md only if not already present
+$claudeDir = Join-Path $HOME ".claude"
+$claudeMdPath = Join-Path $claudeDir "CLAUDE.md"
+New-Item -ItemType Directory -Force -Path $claudeDir | Out-Null
+
+$existingClaudeMd = ""
+if (Test-Path $claudeMdPath) {
+  $existingClaudeMd = [System.IO.File]::ReadAllText($claudeMdPath, $utf8NoBom)
+}
+
+if ($existingClaudeMd -notlike "*AZ AI Workshop Beginner Rules*") {
+  $normalizedBlock = $settingsBlock.Replace("`r`n", "`n").Trim()
+  if ([string]::IsNullOrWhiteSpace($existingClaudeMd)) {
+    $updatedClaudeMd = "# " + $normalizedBlock + "`n"
+  } else {
+    $updatedClaudeMd = $existingClaudeMd.TrimEnd() + "`n`n# " + $normalizedBlock + "`n"
+  }
+  [System.IO.File]::WriteAllText($claudeMdPath, $updatedClaudeMd, $utf8NoBom)
+  Write-Host "Added AZ AI Workshop Beginner Rules to $claudeMdPath"
+} else {
+  Write-Host "AZ AI Workshop Beginner Rules already present in $claudeMdPath"
+}
 
 try {
   Set-Clipboard -Value $settingsBlock
@@ -89,9 +120,11 @@ $readmeText = @"
 AZ AI WORKSHOP - QUICK HELP CARD
 ================================
 
-1. FIRST TIME? Start your guided setup:
+Setup Guide: https://azaiworkshop.com/start
 
-   Start my AI setup.
+1. FIRST TIME? Open Claude Desktop, click the Code tab (not Chat), and type:
+
+   Start my AI setup
 
    (Or paste everything from START-HERE-PROMPT.txt into Claude, ChatGPT, or Gemini.)
 
@@ -119,14 +152,35 @@ AZ AI WORKSHOP - QUICK HELP CARD
 Need a human?
 Call (call-only): (928) 440-0038
 Email:            john@azaiworkshop.com
+Setup Guide:      https://azaiworkshop.com/start
 Web:              https://azaiworkshop.com
 Starter Kit:      https://github.com/azaiworkshop/starter
 "@
 
-Set-Content -Path (Join-Path $desktopDir "READ-ME-FIRST.txt") -Value $readmeText -Encoding UTF8
+[System.IO.File]::WriteAllText((Join-Path $desktopDir "READ-ME-FIRST.txt"), $readmeText + "`r`n", $utf8NoBom)
+
+# Check for Claude in Chrome extension
+$extPath = Join-Path $env:LOCALAPPDATA "Google\Chrome\User Data\Default\Extensions\fcoeoabgfenejglbffodgkkbkcdhcgfn"
+$extUrl = "https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn"
+$extNote = ""
+if (-not (Test-Path $extPath)) {
+  if (-not $SkipBrowser) {
+    try {
+      Start-Process $extUrl | Out-Null
+      $extNote = "Opened the Claude in Chrome page so you can click Add to Chrome."
+    } catch {
+      $extNote = "Install Claude in Chrome from: $extUrl"
+    }
+  } else {
+    $extNote = "Tip: Install Claude in Chrome from: $extUrl"
+  }
+}
 
 Write-Host ""
-Write-Host "Done! AZ AI Workshop starter helpers are installed."
+Write-Host "Done! Now open Claude Desktop, click the Code tab (not Chat), and type: Start my AI setup"
 Write-Host "Desktop folder created at: $desktopDir"
-Write-Host "$clipboardMsg You can tell your AI: 'Start my AI setup' to begin."
+Write-Host "$clipboardMsg"
+if ($extNote) {
+  Write-Host $extNote
+}
 Write-Host "Other handy phrases: 'Hey, I'm stuck, help me' | 'Save this as a repeatable task' | 'Run workshop setup'"

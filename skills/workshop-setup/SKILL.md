@@ -5,7 +5,7 @@ description: Finishes AZ AI Workshop onboarding by putting the beginner safety a
 
 # Workshop Setup Helper (AZ AI Workshop)
 
-Your job is to make sure the user's permanent **"I'm Stuck"** and safety rules are saved inside the **chat side** of their main AI app (not only inside local laptop skill folders), so the helper also works in normal chats and on their phone.
+Your job is to make sure the user's permanent **"I'm Stuck"** and safety rules (and optional short student profile summary) are saved inside the **chat side** of their main AI app (not only inside local laptop skill folders), so the helper also works in normal chats and on their phone.
 
 ## Exact Rules Block to Install
 
@@ -28,7 +28,8 @@ AZ AI Workshop Beginner Rules:
 1. **Ask which app they use most** (if you do not already know): **Claude**, **ChatGPT**, or **Gemini**. If they use more than one, handle them one at a time.
 2. **Prepare the copy on their laptop:**
    - Ensure `Desktop/AZ-AI-Workshop-Starter/PASTE-INTO-SETTINGS.txt` exists and contains the exact rules block above.
-   - Copy that exact rules block to the clipboard (`Set-Clipboard` on Windows PowerShell, `pbcopy` on Mac).
+   - If the student already completed `start-here` and has a compact combined block (`AZ AI Workshop Beginner Rules` + short `About Me:` profile summary), keep both together so Claude Code and Claude Chat stay in sync.
+   - Copy that block to the clipboard (`Set-Clipboard` on Windows PowerShell, `pbcopy` on Mac).
 3. **Choose the right path based on your tools:**
    - **If you have browser or desktop UI control:**
      1. Open the matching settings screen:
@@ -36,11 +37,11 @@ AZ AI Workshop Beginner Rules:
         - **ChatGPT:** `https://chatgpt.com/#settings/Personalization` (**Custom Instructions**)
         - **Gemini:** `https://gemini.google.com/saved-info` (**Saved info**)
      2. If the user is not signed in yet, pause and let them sign in themselves (never ask for or type passwords).
-     3. Paste the rules block into the instructions/preferences box. **Append cleanly** below any notes the user already saved; never erase their existing preferences.
+     3. Paste the block into the instructions/preferences box. **Append cleanly** below any notes the user already saved; never erase their existing preferences.
      4. Show the user what you pasted and ask them to confirm before clicking **Save**.
    - **If you do NOT have browser or desktop UI control (terminal/file access only):**
      1. Open the matching settings URL in their default browser (`Start-Process "<url>"` on Windows, `open "<url>"` on Mac).
-     2. Confirm the rules are already copied to their clipboard and give ONE simple instruction:
-        *"The rules are already copied for you. Click inside the instructions box, press Ctrl+V (or Cmd+V on Mac), and click Save."*
+     2. Confirm the text is already copied to their clipboard and give ONE simple instruction:
+        *"Your rules are already copied for you. Click inside the instructions box, press Ctrl+V (or Cmd+V on Mac), and click Save."*
 4. **Verify and wrap up in one short line:**
    - Once saved, tell them those same rules now work in regular chats and on their phone app too.
